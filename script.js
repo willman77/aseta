@@ -1,4 +1,4 @@
-const blocks = document.querySelectorAll(".story-block");
+﻿const blocks = document.querySelectorAll(".story-block");
 const navLinks = document.querySelectorAll("nav.section-nav a");
 
 function smoothScrollTo(targetY, duration = 700) {
@@ -83,48 +83,19 @@ window.addEventListener("scroll", () => {
   if (progressBar) progressBar.style.width = pct + "%";
 }, { passive: true });
 
-const dot = document.querySelector(".cursor-dot");
-const ring = document.querySelector(".cursor-ring");
-let mouseX = window.innerWidth / 2;
-let mouseY = window.innerHeight / 2;
-let ringX = mouseX;
-let ringY = mouseY;
 
-if (window.matchMedia("(pointer: fine)").matches && dot && ring) {
-  window.addEventListener("mousemove", (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-    document.body.classList.add("cursor-active");
-    document.documentElement.style.setProperty("--mx", mouseX + "px");
-    document.documentElement.style.setProperty("--my", mouseY + "px");
-    dot.style.left = mouseX + "px";
-    dot.style.top = mouseY + "px";
-  }, { passive: true });
-
-  window.addEventListener("mouseleave", () => {
-    document.body.classList.remove("cursor-active");
-  });
-
-  window.addEventListener("mousedown", () => {
-    document.body.classList.add("cursor-down");
-  });
-
-  window.addEventListener("mouseup", () => {
-    document.body.classList.remove("cursor-down");
-  });
-
-  const hoverTargets = document.querySelectorAll("a, button, .persona-item, .flow-step, .hmw-row, .clean-list li, .todo-box, .media-placeholder");
-  hoverTargets.forEach((el) => {
-    el.addEventListener("mouseenter", () => document.body.classList.add("cursor-hover"));
-    el.addEventListener("mouseleave", () => document.body.classList.remove("cursor-hover"));
-  });
-
-  const animateRing = () => {
-    ringX += (mouseX - ringX) * 0.16;
-    ringY += (mouseY - ringY) * 0.16;
-    ring.style.left = ringX + "px";
-    ring.style.top = ringY + "px";
-    requestAnimationFrame(animateRing);
-  };
-  requestAnimationFrame(animateRing);
+// Smooth scroll-reveal for cards and sections (lightweight, GPU-friendly)
+const revealTargets = document.querySelectorAll('.story-block, .shot-card, .callout-strip');
+if ('IntersectionObserver' in window) {
+  const revealObs = new IntersectionObserver((entries, obs) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  revealTargets.forEach((el) => { el.classList.add('reveal'); revealObs.observe(el); });
+} else {
+  revealTargets.forEach((el) => el.classList.add('is-visible'));
 }
