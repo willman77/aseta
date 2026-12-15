@@ -3,24 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Studi Kasus UI/UX Aseta</title>
+  <title>Aseta Studi Kasus UI/UX</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body id="top">
-  <div class="ambient-bg" aria-hidden="true">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-  </div>
+  <div class="ambient-glow" aria-hidden="true"></div>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
   <header class="topbar">
     <div class="topbar-inner">
-      <a href="#top" class="brand" aria-label="Kembali ke paling atas">
-        <span class="brand-dot"></span>
-        <span>Aseta · Studi Kasus UI/UX</span>
+      <a href="#top" class="brand">
+        <img src="assets/logo.png" alt="Logo Aseta" class="brand-logo" />
+        <span>Aseta</span>
       </a>
-      <nav class="section-nav" aria-label="Navigasi bagian portofolio">
+      <nav class="section-nav" aria-label="Navigasi portofolio">
         <a href="#profil">Profil</a>
         <a href="#empathize">Empathize</a>
         <a href="#define">Define</a>
@@ -29,272 +25,202 @@
         <a href="#test">Test</a>
         <a href="#refleksi">Refleksi</a>
       </nav>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Ganti tema gelap atau terang">
+        Dark Mode
+      </button>
     </div>
   </header>
 
-  <main class="flow-wrap">
-    <section class="hero-band">
-      <div class="hero-main">
-        <span class="badge">Praktikum Perancangan UI/UX · D4 TRPL</span>
+  <main class="page">
+    <!-- HERO -->
+    <section class="hero reveal">
+      <div class="hero-copy">
+        <span class="badge">Studi Kasus UI/UX · D4 TRPL</span>
         <h1>Aseta: Alur Pengelolaan Properti, Penugasan Pegawai & Bukti Pekerjaan</h1>
-        <p class="hero-sub">
-          Studi kasus perancangan antarmuka dengan pendekatan Design Thinking yang berfokus pada koordinasi Pengelola Sewa Properti dan Pegawai.
+        <p class="lead">
+          Perancangan alur koordinasi antara Pengelola Sewa Properti dan Pegawai untuk vila, kamar, dan tanah dari pembagian tugas hingga verifikasi bukti kerja.
         </p>
-        <a class="btn" href="https://www.figma.com/proto/5x7S2jdHSjhqw3EhXUxgOl/ASETA?node-id=115-8259&t=M5fq3zfGKWNxOmh0-1&scaling=min-zoom&content-scaling=fixed&page-id=115%3A7874&starting-point-node-id=115%3A8259&show-proto-sidebar=1" target="_blank" rel="noopener noreferrer">
-          Design Figma Aseta
-        </a>
+        <div class="hero-actions">
+          <a class="btn-primary" href="https://www.figma.com/proto/5x7S2jdHSjhqw3EhXUxgOl/ASETA?node-id=115-8259&t=M5fq3zfGKWNxOmh0-1&scaling=min-zoom&content-scaling=fixed&page-id=115%3A7874&starting-point-node-id=115%3A8259&show-proto-sidebar=1" target="_blank" rel="noopener noreferrer">
+            Buka Prototipe Figma
+          </a>
+        </div>
       </div>
-      <aside class="hero-side">
-        <div class="meta-item"><span>Nama</span><strong>Willman Tegar Pradana</strong></div>
-        <div class="meta-item"><span>NIM</span><strong>49</strong></div>
-        <div class="meta-item"><span>Kelas</span><strong>3B</strong></div>
-        <div class="meta-item"><span>Prodi</span><strong>TRPL</strong></div>
-      </aside>
+
+      <dl class="meta-box">
+        <div><dt>Nama</dt><dd>Willman Tegar Pradana</dd></div>
+        <div><dt>NIM</dt><dd>49</dd></div>
+        <div><dt>Kelas</dt><dd>3B</dd></div>
+        <div><dt>Prodi</dt><dd>TRPL</dd></div>
+      </dl>
     </section>
 
-    <div class="story-track">
-      <!-- PROFIL PROYEK -->
-      <section id="profil" class="story-block split-layout">
-        <div class="block-lead">
-          <span class="step-pill">Profil Proyek</span>
-          <h2>Fokus Sistem & Tujuan Perancangan</h2>
-          <p>
-            Aseta dirancang sebagai aplikasi pengelolaan sewa properti meliputi vila, kamar, dan tanah harian maupun bulanan dengan fokus utama pada dua aktor operasional di dalam sistem: <strong>Pengelola Sewa Properti (M1)</strong> dan <strong>Pegawai (P1)</strong>. Pemilik dan penyewa properti diposisikan sebagai pihak terkait di luar aktor utama aplikasi.
-          </p>
-          <p>
-            Tujuan perancangan ini adalah membantu pengelola mengatur penugasan dan meninjau bukti pekerjaan secara terstruktur agar status tugas dan kesiapan unit lebih jelas.
-          </p>
-        </div>
-        <div class="block-aside">
-          <div class="callout-strip">
-            <h3>Cakupan Masalah Awal</h3>
-            <p>
-              Koordinasi jadwal, kejelasan pembagian tugas, pencatatan bukti kebersihan/pemeriksaan, pelaporan kerusakan hingga tindak lanjut, serta kepastian ketersediaan/pesanan termasuk skenario integrasi kanal pemesanan (OTA).
-            </p>
-          </div>
-          <div class="callout-strip">
-            <h3>Struktur Prototipe</h3>
-            <p>
-              Disusun menjadi 2 alur utama (Pengelola & Pegawai) dengan fokus pada penugasan ke unit properti, kelengkapan checklist/foto, serta tinjauan & revisi bukti kerja.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- EMPATHIZE -->
-      <section id="empathize" class="story-block split-layout">
-        <div class="block-lead">
-          <span class="step-pill">Empathize</span>
-          <h2>Memahami Konteks & Hambatan Lapangan</h2>
-          <p>
-            Eksplorasi awal dilakukan melalui riset/wawancara dengan narasumber terkait pengelolaan properti dan penyewaan untuk memahami kebutuhan serta hambatan di lapangan. Sesuai ketentuan pengumpulan, identitas pribadi dan foto responden disamarkan.
-          </p>
-          <div class="callout-strip">
-            <h3>Temuan Utama Wawancara</h3>
-            <p>
-              Pengelola kesulitan memastikan kondisi unit benar-benar siap sebelum tamu datang karena laporan pegawai sering dikirim lewat chat biasa, tanpa foto bukti per bagian, dan catatan revisi mudah tenggelam sehingga pegawai harus mengulang laporan dari awal.
-            </p>
-          </div>
-        </div>
-        <div class="block-aside">
-          <ul class="clean-list">
-            <li>Pengelola membutuhkan informasi unit, dokumen, serta dokumentasi kondisi properti (foto/video) tetap tertata dan mudah ditelusuri.</li>
-            <li>Perubahan jadwal atau pengelolaan jarak jauh menuntut pencatatan dan pelaporan yang lebih terarah agar tidak terlewat.</li>
-            <li>Detail pelaksanaan tugas pegawai serta integrasi kanal pemesanan otomatis masih mengandung asumsi awal yang perlu divalidasi lebih lanjut.</li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- DEFINE -->
-      <section id="define" class="story-block">
-        <span class="step-pill">Define</span>
-        <h2>Pemetaan Aktor, Masalah & How Might We</h2>
-
-        <div class="persona-strip">
-          <div class="persona-item">
-            <h3>M1 · Pengelola Sewa Properti</h3>
-            <p>Fokus pada ketersediaan unit/periode, pencatatan sewa, pembagian tugas, pemeriksaan bukti/laporan, serta tindak lanjut kerusakan.</p>
-          </div>
-          <div class="persona-item">
-            <h3>P1 · Pegawai Kebersihan & Pemeriksaan</h3>
-            <p>Fokus pada kejelasan lokasi, jadwal, rincian tugas, pengiriman bukti sesuai instruksi, pelaporan kerusakan, dan kejelasan status/revisi.</p>
-          </div>
-        </div>
-
+    <!-- PROFIL -->
+    <section id="profil" class="block two-col reveal">
+      <div>
+        <p class="eyebrow">01 · Profil</p>
+        <h2>Fokus Sistem</h2>
         <p>
-          <strong>Pembagian Peran & User Journey Map:</strong> Pemetaan peran memisahkan tanggung jawab pengelola dan pegawai pada penyewaan, penugasan, bukti kebersihan, kerusakan, kesiapan unit, serta integrasi OTA pada konteks vila, kamar, dan tanah. <em>User journey</em> usulan menggambarkan alur pengelola dari menyiapkan aset hingga riwayat akhir sewa, serta alur pegawai dari menerima tugas hingga konfirmasi.
+          Aseta memusatkan perhatian pada dua aktor utama di dalam sistem: <strong>Pengelola Sewa Properti (M1)</strong> dan <strong>Pegawai (P1)</strong>. Pemilik dan penyewa diposisikan sebagai pihak terkait di luar aktor utama.
         </p>
-
-        <blockquote class="problem-quote">
-          <strong>Rumusan Masalah:</strong> Bagaimana merancang alur kerja pengelolaan sewa, penugasan pegawai, pemeriksaan bukti kebersihan, dan pelaporan kerusakan agar pengelola dan pegawai dapat berkoordinasi dengan jelas tanpa melewatkan status maupun tindak lanjut unit?
-        </blockquote>
-
-        <h3>Pertanyaan How Might We (HMW)</h3>
-        <div class="hmw-flow">
-          <div class="hmw-row">
-            <span class="hmw-code">HMW-01</span>
-            <div><strong>Properti & kepastian sewa:</strong> Bagaimana kita membantu Pengelola Sewa Properti menyatukan pesanan, harga, dan ketersediaan akomodasi dari Traveloka/tiket.com serta pesanan langsung, sambil mengelola sewa vila, kamar, dan tanah tanpa benturan periode?</div>
-          </div>
-          <div class="hmw-row">
-            <span class="hmw-code">HMW-02</span>
-            <div><strong>Pegawai & pelaksanaan tugas:</strong> Bagaimana kita membantu Pengelola Sewa Properti membagi tugas kepada pegawai yang tepat, pada properti dan waktu yang jelas, agar kebersihan dan pemeriksaan tidak terlewat?</div>
-          </div>
-          <div class="hmw-row">
-            <span class="hmw-code">HMW-03</span>
-            <div><strong>Bukti kebersihan & pemeriksaan:</strong> Bagaimana kita membantu pegawai mengirim bukti kebersihan agar Pengelola Sewa Properti dapat menyetujui atau merevisi laporan dengan riwayat tersimpan?</div>
-          </div>
-          <div class="hmw-row">
-            <span class="hmw-code">HMW-04</span>
-            <div><strong>Kerusakan & tindak lanjut:</strong> Bagaimana kita membantu pegawai melaporkan kerusakan berbukti agar Pengelola Sewa Properti dapat menindaklanjuti sampai unit aman dan siap disewakan?</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- IDEATE -->
-      <section id="ideate" class="story-block split-layout">
-        <div class="block-lead">
-          <span class="step-pill">Ideate</span>
-          <h2>Prioritas Ide & Sketsa Awal</h2>
-          <p>
-            Ide rancangan dipetakan ke empat pertanyaan HMW dan diprioritaskan menggunakan matriks <strong>Impact × Effort</strong> (<em>Quick Wins</em>, <em>Major Projects</em>, <em>Fill-ins</em>, dan <em>Deprioritize</em>) serta kode fitur/prioritas (F01–F13, P0–P2). Sketsa wireframe awal bernomor juga disusun untuk memetakan struktur layar per peran dan fitur.
-          </p>
-          <p>
-            Pemilihan ide diarahkan pada kebutuhan operasional inti seperti pengelolaan daftar/filter tugas & unit, penjadwalan dan checklist tugas, peninjauan/revisi bukti, laporan kerusakan & tindak lanjut, serta skenario integrasi kanal sementara ide berprioritas lebih rendah dipilah agar fokus rancangan tetap terjaga.
-          </p>
-          <div class="callout-strip">
-            <h3>Alasan Pemilihan Ide</h3>
-            <p>
-              Berdasarkan diskusi kelompok dan pemetaan <em>Impact × Effort</em>, alur berbasis checklist per area plus foto bukti dipilih karena langsung menjawab masalah revisi berulang tanpa membebani alur kerja di lapangan.
-            </p>
-          </div>
-        </div>
-        <div class="block-aside">
-          <figure class="shot-card">
-            <img src="assets/ideate-hmw03.png" alt="Papan Ideate HMW-03 Bukti kebersihan dan pemeriksaan" />
-            <figcaption>Papan Ideate HMW-03: 6 ide rancangan untuk bukti kebersihan & pemeriksaan.</figcaption>
-          </figure>
-          <div class="callout-strip">
-            <h3>Fokus Ide Terpilih (HMW-03)</h3>
-            <p>
-              <strong>I08</strong> (Laporan harian/tugas per properti), <strong>I09</strong> (Foto bukti sebelum-sesudah), dan <strong>I42</strong> (Setujui atau minta revisi dengan alasan jelas).
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- PROTOTYPE -->
-      <section id="prototype" class="story-block">
-        <span class="step-pill">Prototype</span>
-        <h2>Alur Utama: Penugasan Properti (Pengelola & Pegawai)</h2>
+      </div>
+      <div class="note-card">
+        <h3>Cakupan Utama</h3>
         <p>
-          Prototipe dikembangkan menjadi <strong>2 alur terpisah yang rapi</strong> dimulai dari layar masuk masing-masing peran (Pengelola & Pegawai), dilengkapi navigasi samping pendukung (<em>Kalender</em>, <em>Unit sewa</em>, <em>Kerusakan</em>), formulir penugasan ke properti, checklist bukti kerja, serta lencana status hingga persetujuan.
+          Penjadwalan, penugasan ke unit properti, kelengkapan checklist/foto bukti, pelaporan kerusakan, serta kejelasan status hingga persetujuan.
         </p>
+      </div>
+    </section>
 
-        <div class="flow-steps">
-          <div class="flow-step">
-            <div class="step-badge">1</div>
-            <div>
-              <h3>Daftar Tugas & Filter/Empty State</h3>
-              <p>Pengelola membuka menu <em>Pegawai & Tugas</em> untuk melihat daftar tugas (contoh: <em>Persiapan check-in</em> untuk <em>Vila Melati</em>, pegawai <em>Dina</em>, tenggat <em>09 Des 2026</em>), menyaring data, atau menangani kondisi kosong/filter tidak cocok.</p>
-            </div>
-          </div>
-          <div class="flow-step">
-            <div class="step-badge">2</div>
-            <div>
-              <h3>Form Buat Tugas & Checklist Pekerjaan</h3>
-              <p>Pengelola mengisi informasi penugasan (nama tugas, unit, pegawai, tenggat) dan menyusun <em>checklist</em> pekerjaan (misalnya <em>Bersihkan kamar tidur</em>, <em>Bersihkan kamar mandi</em>, <em>Periksa kunci dan akses</em>) lengkap dengan pengaturan <em>Foto wajib</em> sebelum menyimpan.</p>
-            </div>
-          </div>
-          <div class="flow-step">
-            <div class="step-badge">3</div>
-            <div>
-              <h3>Detail Tugas & Ubah Penugasan</h3>
-              <p>Setelah tugas dibuat (notifikasi <em>Tugas berhasil dibuat</em>), pengelola meninjau progres checklist, status foto/catatan tiap item, atau membuka <em>Ubah penugasan</em> bila ada perubahan.</p>
-            </div>
-          </div>
-          <div class="flow-step">
-            <div class="step-badge">4</div>
-            <div>
-              <h3>Pembaruan Status Tugas</h3>
-              <p>Pada daftar tugas, status dipantau mulai dari <em>Sedang dikerjakan</em>, <em>Menunggu review</em>, <em>Perlu revisi</em>, hingga <em>Disetujui</em>.</p>
-            </div>
-          </div>
-        </div>
-
+    <!-- EMPATHIZE -->
+    <section id="empathize" class="block two-col reveal">
+      <div>
+        <p class="eyebrow">02 · Empathize</p>
+        <h2>Hambatan Lapangan</h2>
         <p>
-          Keputusan desain pada alur ini menempatkan <em>checklist</em> dan opsi <em>Foto wajib</em> langsung saat membuat tugas agar ekspektasi kerja jelas sejak awal, serta membedakan lencana status agar pengelola cepat mengetahui tugas yang menunggu tinjauan atau revisi.
+          Berdasarkan wawancara pengelolaan sewa properti (identitas responden disamarkan), laporan tugas lewat chat sering minim foto per area dan catatan revisi mudah tenggelam.
         </p>
+      </div>
+      <ul class="point-list">
+        <li>Dokumentasi kondisi unit dan jadwal perlu tertata agar mudah ditelusuri.</li>
+        <li>Catatan revisi harus jelas supaya pegawai tidak mengulang laporan dari awal.</li>
+        <li>Detail pelaksanaan tugas dan kanal OTA masih divalidasi bertahap.</li>
+      </ul>
+    </section>
 
-        <figure class="shot-card">
-          <img src="assets/tes1.png" alt="Daftar tugas Pegawai dan Tugas pada Aseta dengan status Disetujui" />
-          <figcaption>Daftar tugas (Persiapan check-in · Vila Melati · Dina · 09 Des 2026) dengan filter dan lencana status.</figcaption>
+    <!-- DEFINE -->
+    <section id="define" class="block reveal">
+      <p class="eyebrow">03 · Define</p>
+      <h2>Aktor, Rumusan Masalah & HMW</h2>
+
+      <div class="actor-grid">
+        <div class="actor-card">
+          <h3>M1 · Pengelola Sewa Properti</h3>
+          <p>Mengatur unit & periode sewa, membagi tugas, memeriksa bukti kerja, serta menindaklanjuti kerusakan.</p>
+        </div>
+        <div class="actor-card">
+          <h3>P1 · Pegawai Kebersihan & Pemeriksaan</h3>
+          <p>Menjalankan tugas sesuai lokasi/jadwal, mengunggah bukti wajib, melapor kerusakan, dan memproses revisi.</p>
+        </div>
+      </div>
+
+      <p class="statement">
+        <strong>Rumusan Masalah:</strong> Bagaimana merancang alur pengelolaan sewa, penugasan pegawai, pemeriksaan bukti kebersihan, dan pelaporan kerusakan agar status unit serta tindak lanjut tetap jelas?
+      </p>
+
+      <div class="hmw-list">
+        <div class="hmw-item"><span>HMW-01</span><p>Menyatukan pesanan langsung & OTA (Traveloka/tiket.com) untuk vila, kamar, dan tanah tanpa benturan periode.</p></div>
+        <div class="hmw-item"><span>HMW-02</span><p>Membagi tugas kepada pegawai yang tepat dengan unit dan waktu yang jelas.</p></div>
+        <div class="hmw-item"><span>HMW-03</span><p>Membantu pegawai mengirim bukti kebersihan agar pengelola bisa menyetujui atau merevisi dengan riwayat tersimpan.</p></div>
+        <div class="hmw-item"><span>HMW-04</span><p>Membantu pegawai melaporkan kerusakan berbukti agar ditindaklanjuti sampai unit siap disewakan.</p></div>
+      </div>
+    </section>
+
+    <!-- IDEATE -->
+    <section id="ideate" class="block two-col reveal">
+      <div>
+        <p class="eyebrow">04 · Ideate</p>
+        <h2>Prioritas Ide & Sketsa</h2>
+        <p>
+          Ide diprioritaskan menggunakan matriks <strong>Impact × Effort</strong> dan kode fitur/prioritas (F01–F13, P0–P2), lalu dituangkan ke sketsa wireframe awal.
+        </p>
+        <p>
+          Untuk <strong>HMW-03</strong>, fokus diarahkan pada <strong>I08</strong> (tugas per properti), <strong>I09</strong> (foto bukti), dan <strong>I42</strong> (persetujuan atau revisi beralasan jelas).
+        </p>
+      </div>
+      <figure class="media-card reveal">
+        <img src="assets/ideate-hmw03.png" alt="Papan Ideate HMW-03 Bukti kebersihan dan pemeriksaan" />
+        <figcaption>Papan Ideate HMW-03: eksplorasi solusi bukti kebersihan & pemeriksaan.</figcaption>
+      </figure>
+    </section>
+
+    <!-- PROTOTYPE -->
+    <section id="prototype" class="block reveal">
+      <p class="eyebrow">05 · Prototype</p>
+      <h2>Alur Utama: Penugasan & Review Bukti</h2>
+      <p class="lead-sm">
+        Prototipe memisahkan alur <strong>Pengelola</strong> dan <strong>Pegawai</strong> dengan navigasi pendukung (<em>Kalender</em>, <em>Unit sewa</em>, <em>Kerusakan</em>).
+      </p>
+
+      <div class="step-grid">
+        <div class="step-card">
+          <span class="num">1</span>
+          <h3>Daftar & Filter Tugas</h3>
+          <p>Pantau tugas (contoh: <em>Persiapan check-in · Vila Melati · Dina · 09 Des 2026</em>), filter status, dan empty state.</p>
+        </div>
+        <div class="step-card">
+          <span class="num">2</span>
+          <h3>Buat Tugas & Checklist</h3>
+          <p>Susun checklist per area (kamar tidur, kamar mandi, kunci & akses) lengkap dengan opsi <em>Foto wajib</em>.</p>
+        </div>
+        <div class="step-card">
+          <span class="num">3</span>
+          <h3>Detail & Ubah Penugasan</h3>
+          <p>Cek progres item, foto, dan catatan, atau buka <em>Ubah penugasan</em> saat ada perubahan.</p>
+        </div>
+        <div class="step-card">
+          <span class="num">4</span>
+          <h3>Pelacakan Status</h3>
+          <p>Pantau status dari <em>Sedang dikerjakan</em>, <em>Menunggu review</em>, <em>Perlu revisi</em>, hingga <em>Disetujui</em>.</p>
+        </div>
+      </div>
+
+      <figure class="media-card reveal">
+        <img src="assets/tes1.png" alt="Daftar tugas Pegawai dan Tugas pada Aseta" />
+        <figcaption>Daftar tugas dengan filter dan lencana status.</figcaption>
+      </figure>
+
+      <div class="two-col media-pair">
+        <figure class="media-card reveal">
+          <img src="assets/pengelola-detail-tugas.png" alt="Pengelola: Detail tugas berhasil dibuat" />
+          <figcaption>Pengelola: detail tugas tersimpan & siap dikerjakan pegawai.</figcaption>
         </figure>
+        <figure class="media-card reveal">
+          <img src="assets/uikit-alerts.png" alt="Komponen UI Kit Alerts Aseta" />
+          <figcaption>UI Kit: varian alert & pemberitahuan status sistem.</figcaption>
+        </figure>
+      </div>
+    </section>
 
-        <div class="shot-grid">
-          <figure class="shot-card">
-            <img src="assets/pengelola-detail-tugas.png" alt="Pengelola: Detail tugas berhasil dibuat" />
-            <figcaption>Pengelola: Detail tugas berhasil dibuat & ditugaskan ke Dina dengan checklist per area.</figcaption>
-          </figure>
-          <figure class="shot-card">
-            <img src="assets/uikit-alerts.png" alt="Komponen UI Kit Alerts Aseta" />
-            <figcaption>Komponen UI Kit Aseta: varian Alerts & status pemberitahuan sistem.</figcaption>
-          </figure>
-        </div>
-      </section>
+    <!-- TEST -->
+    <section id="test" class="block two-col reveal">
+      <div>
+        <p class="eyebrow">06 · Test</p>
+        <h2>Pengujian Alur Revisi</h2>
+        <p>
+          Skenario peran pegawai (Dina) pada tugas <em>Persiapan check-in</em> di <em>Vila Melati</em> menguji alur saat item berstatus <em>Perlu revisi</em> hingga diperbaiki ulang.
+        </p>
+        <p>
+          Bukti lama tetap dipertahankan saat revisi, sementara navigasi atas pada layar <em>Ubah penugasan</em> ditandai untuk dirapikan agar tidak bertumpuk.
+        </p>
+      </div>
+      <figure class="media-card reveal">
+        <img src="assets/pegawai-revisi.png" alt="Pegawai: Status Perlu revisi dengan catatan perbaikan" />
+        <figcaption>Status <em>Perlu revisi</em>: catatan jelas dan bukti lama tetap tersimpan.</figcaption>
+      </figure>
+    </section>
 
-      <!-- TEST -->
-      <section id="test" class="story-block split-layout">
-        <div class="block-lead">
-          <span class="step-pill">Test</span>
-          <h2>Peninjauan Alur & Temuan Layar</h2>
-          <p>
-            Peninjauan desain dilakukan untuk memeriksa keterbacaan alur tugas, kelengkapan state layar, dan konsistensi komponen. Pada layar <em>Ubah penugasan</em>, ditemukan pula elemen navigasi atas yang bertumpuk sehingga perlu diperbaiki.
-          </p>
-          <div class="callout-strip">
-            <h3>Skenario & Hasil Pengujian</h3>
-            <p>
-              Pengujian dilakukan menggunakan skenario peran pegawai (Dina) pada tugas <em>Persiapan check-in</em> di <em>Vila Melati</em>: melengkapi checklist & foto wajib, membaca catatan saat status kembali menjadi <em>Perlu revisi</em>, lalu mengirim ulang perbaikan tanpa menghapus bukti lama hingga status <em>Disetujui</em>.
-            </p>
-          </div>
-        </div>
-        <div class="block-aside">
-          <figure class="shot-card">
-            <img src="assets/pegawai-revisi.png" alt="Pegawai: Status Perlu revisi dengan catatan perbaikan" />
-            <figcaption>Pegawai: Status <em>Perlu revisi</em>   bukti lama tetap tersimpan dan alasan revisi tampil jelas.</figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <!-- REFLEKSI -->
-      <section id="refleksi" class="story-block split-layout">
-        <div class="block-lead">
-          <span class="step-pill">Refleksi & Hasil Akhir</span>
-          <h2>Pelajaran Proses & Pengembangan Lanjutan</h2>
-          <p>
-            Rancangan Aseta menghasilkan alur antarmuka pengelola yang menghubungkan perencanaan tugas, checklist pekerjaan, tinjauan detail, dan pelacakan status hingga persetujuan. Pelajaran utama yang diperoleh adalah merancang alur multi-tahap (pembuatan, pengerjaan, pemeriksaan, revisi) menuntut kejelasan transisi status dan penanganan state kosong/error sejak awal.
-          </p>
-          <p>
-            Ke depan, rancangan masih dapat dikembangkan melalui pengujian langsung bersama pengelola dan pegawai di lapangan, penyempurnaan alur revisi/bukti secara menyeluruh, serta validasi skenario lanjutan seperti pelaporan kerusakan dan integrasi OTA.
-          </p>
-          <div class="callout-strip">
-            <h3>Keputusan Desain Setelah Temuan</h3>
-            <p>
-              Item checklist dipisah menjadi kartu per area (kamar tidur, kamar mandi, kunci & akses), bukti lama tetap tersimpan saat status <em>Perlu revisi</em>, dan form dikunci menjadi mode baca-saja setelah berstatus <em>Disetujui</em> agar bukti tidak berubah sembarangan.
-            </p>
-          </div>
-        </div>
-        <div class="block-aside">
-          <figure class="shot-card">
-            <img src="assets/pegawai-disetujui.jpg" alt="Pegawai: Status Disetujui mode hanya-baca" />
-            <figcaption>Pegawai: Status <em>Disetujui</em>   bukti terkunci dalam mode hanya-baca setelah diverifikasi.</figcaption>
-          </figure>
-        </div>
-      </section>
-    </div>
+    <!-- REFLEKSI -->
+    <section id="refleksi" class="block two-col reveal">
+      <div>
+        <p class="eyebrow">07 · Refleksi</p>
+        <h2>Keputusan Akhir & Langkah Lanjut</h2>
+        <p>
+          Checklist dipisah menjadi kartu per area dan dikunci ke mode <em>hanya-baca</em> setelah berstatus <em>Disetujui</em> agar bukti tidak berubah sembarangan.
+        </p>
+        <p>
+          Pengembangan berikutnya mencakup uji langsung di lapangan serta pendalaman alur kerusakan dan integrasi kanal OTA.
+        </p>
+      </div>
+      <figure class="media-card reveal">
+        <img src="assets/pegawai-disetujui.jpg" alt="Pegawai: Status Disetujui mode hanya-baca" />
+        <figcaption>Status <em>Disetujui</em>: bukti terkunci dalam mode hanya-baca.</figcaption>
+      </figure>
+    </section>
   </main>
 
-  <footer>
-    Portofolio Studi Kasus UI/UX Aseta · D4 Teknologi Rekayasa Perangkat Lunak
+  <footer class="foot">
+    Studi Kasus UI/UX Aseta · D4 Teknologi Rekayasa Perangkat Lunak
   </footer>
 
   <script src="script.js"></script>

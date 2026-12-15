@@ -1,84 +1,35 @@
-﻿const blocks = document.querySelectorAll(".story-block");
+﻿const sections = document.querySelectorAll("section[id]");
 const navLinks = document.querySelectorAll("nav.section-nav a");
-
-function smoothScrollTo(targetY, duration = 680) {
-  const startY = window.scrollY;
-  const diff = targetY - startY;
-  if (Math.abs(diff) < 2) return;
-
-  let startTime = null;
-  const easeInOutCubic = (t) =>
-    t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-
-  function step(currentTime) {
-    if (!startTime) startTime = currentTime;
-    const elapsed = currentTime - startTime;
-    const progress = Math.min(elapsed / duration, 1);
-    window.scrollTo(0, startY + diff * easeInOutCubic(progress));
-
-    if (progress < 1) {
-      requestAnimationFrame(step);
-    }
-  }
-
-  requestAnimationFrame(step);
-}
+const progressBar = document.getElementById("scrollProgress");
+const revealEls = document.querySelectorAll(".reveal");
 
 navLinks.forEach((link) => {
   link.addEventListener("click", (e) => {
     const href = link.getAttribute("href");
     if (!href || !href.startsWith("#")) return;
-
     const target = document.querySelector(href);
     if (!target) return;
-
     e.preventDefault();
-    const headerOffset = 80;
-    const targetY = target.getBoundingClientRect().top + window.scrollY - headerOffset;
-    smoothScrollTo(targetY, 700);
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 });
 
-const brandLink = document.querySelector("a.brand");
-if (brandLink) {
-  brandLink.addEventListener("click", (e) => {
-    e.preventDefault();
-    smoothScrollTo(0, 700);
-  });
-}
-
-// Active nav highlight
-const navObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        const id = entry.target.getAttribute("id");
-        navLinks.forEach((link) => {
-          link.classList.toggle("active", link.getAttribute("href") === "#" + id);
-        });
-      }
-    });
-  },
-  { rootMargin: "-25% 0px -60% 0px" }
-);
-
-blocks.forEach((block) => navObserver.observe(block));
-
-// Scroll progress bar
-const progressBar = document.getElementById("scrollProgress");
-window.addEventListener(
-  "scroll",
-  () => {
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
-    if (progressBar) progressBar.style.width = pct + "%";
-  },
-  { passive: true }
-);
-
-// Smooth scroll-reveal
-const revealTargets = document.querySelectorAll(".story-block, .shot-card, .callout-strip");
 if ("IntersectionObserver" in window) {
+  const navObs = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute("id");
+          navLinks.forEach((link) => {
+            link.classList.toggle("active", link.getAttribute("href") === "#" + id);
+          });
+        }
+      });
+    },
+    { rootMargin: "-20% 0px -65% 0px" }
+  );
+  sections.forEach((sec) => navObs.observe(sec));
+
   const revealObs = new IntersectionObserver(
     (entries, obs) => {
       entries.forEach((entry) => {
@@ -88,12 +39,52 @@ if ("IntersectionObserver" in window) {
         }
       });
     },
-    { threshold: 0.08, rootMargin: "0px 0px -36px 0px" }
+    { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
   );
-  revealTargets.forEach((el) => {
-    el.classList.add("reveal");
-    revealObs.observe(el);
-  });
+  revealEls.forEach((el) => revealObs.observe(el));
 } else {
-  revealTargets.forEach((el) => el.classList.add("is-visible"));
+  revealEls.forEach((el) => el.classList.add("is-visible"));
+}
+
+window.addEventListener(
+  "scroll",
+  () => {
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0;
+    if (progressBar) progressBar.style.width = Math.min(100, Math.max(0, ratio)) + "%";
+  },
+  { passive: true }
+);
+
+
+
+const themeToggle = document.getElementById("themeToggle");
+const THEME_KEY = "aseta-theme";
+
+function applyTheme(theme) {
+  if (theme === "dark") {
+    document.documentElement.setAttribute("data-theme", "dark");
+    if (themeToggle) themeToggle.textContent = "Light Mode";
+  } else {
+    document.documentElement.removeAttribute("data-theme");
+    if (themeToggle) themeToggle.textContent = "Dark Mode";
+  }
+}
+
+const savedTheme = localStorage.getItem(THEME_KEY);
+if (savedTheme === "dark" || savedTheme === "light") {
+  applyTheme(savedTheme);
+} else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+  applyTheme("dark");
+} else {
+  applyTheme("light");
+}
+
+if (themeToggle) {
+  themeToggle.addEventListener("click", () => {
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    const nextTheme = isDark ? "light" : "dark";
+    localStorage.setItem(THEME_KEY, nextTheme);
+    applyTheme(nextTheme);
+  });
 }
