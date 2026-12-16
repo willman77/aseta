@@ -13,7 +13,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <a href="#top" class="brand">
-        <img src="assets/logo.png" alt="Logo Aseta" class="brand-logo" />
+        <img src="assets/logo-aseta.png" alt="Logo Aseta" class="brand-logo" />
         <span>Aseta</span>
       </a>
       <nav class="section-nav" aria-label="Navigasi portofolio">
@@ -25,26 +25,21 @@
         <a href="#test">Test</a>
         <a href="#refleksi">Refleksi</a>
       </nav>
-      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Ganti tema gelap atau terang">
-        Dark Mode
-      </button>
     </div>
   </header>
 
   <main class="page">
-    <!-- HERO -->
-    <section class="hero reveal">
+    <!-- 1. PROFIL PROYEK -->
+    <section id="profil" class="hero reveal">
       <div class="hero-copy">
-        <span class="badge">Studi Kasus UI/UX · D4 TRPL</span>
+        <span class="badge">Studi Kasus UI/UX</span>
         <h1>Aseta: Alur Pengelolaan Properti, Penugasan Pegawai & Bukti Pekerjaan</h1>
         <p class="lead">
-          Perancangan alur koordinasi antara Pengelola Sewa Properti dan Pegawai untuk vila, kamar, dan tanah dari pembagian tugas hingga verifikasi bukti kerja.
+          Saya merancang alur koordinasi digital untuk pengelolaan sewa properti (vila, kamar, dan tanah) dengan fokus pada dua aktor utama di dalam sistem <strong>Pengelola Sewa Properti (M1)</strong> dan <strong>Pegawai (P1)</strong> agar pembagian tugas, pengiriman bukti kerja, pelaporan kerusakan, dan persetujuan berjalan jelas.
         </p>
-        <div class="hero-actions">
-          <a class="btn-primary" href="https://www.figma.com/proto/5x7S2jdHSjhqw3EhXUxgOl/ASETA?node-id=115-8259&t=M5fq3zfGKWNxOmh0-1&scaling=min-zoom&content-scaling=fixed&page-id=115%3A7874&starting-point-node-id=115%3A8259&show-proto-sidebar=1" target="_blank" rel="noopener noreferrer">
-            Buka Prototipe Figma
-          </a>
-        </div>
+        <p class="sub-goal">
+          <strong>Masalah awal & tujuan:</strong> Koordinasi tugas dan laporan lewat chat membuat dokumentasi bukti tidak seragam serta catatan revisi mudah terlewat; tujuan perancangan ini adalah menghadirkan alur tugas terstruktur dengan bukti yang dapat diverifikasi dan ditelusuri.
+        </p>
       </div>
 
       <dl class="meta-box">
@@ -55,172 +50,334 @@
       </dl>
     </section>
 
-    <!-- PROFIL -->
-    <section id="profil" class="block two-col reveal">
-      <div>
-        <p class="eyebrow">01 · Profil</p>
-        <h2>Fokus Sistem</h2>
-        <p>
-          Aseta memusatkan perhatian pada dua aktor utama di dalam sistem: <strong>Pengelola Sewa Properti (M1)</strong> dan <strong>Pegawai (P1)</strong>. Pemilik dan penyewa diposisikan sebagai pihak terkait di luar aktor utama.
-        </p>
-      </div>
-      <div class="note-card">
-        <h3>Cakupan Utama</h3>
-        <p>
-          Penjadwalan, penugasan ke unit properti, kelengkapan checklist/foto bukti, pelaporan kerusakan, serta kejelasan status hingga persetujuan.
-        </p>
-      </div>
-    </section>
-
-    <!-- EMPATHIZE -->
-    <section id="empathize" class="block two-col reveal">
+    <!-- 2. EMPATHIZE -->
+    <section id="empathize" class="block band-sky two-col reveal">
       <div>
         <p class="eyebrow">02 · Empathize</p>
         <h2>Hambatan Lapangan</h2>
         <p>
-          Berdasarkan wawancara pengelolaan sewa properti (identitas responden disamarkan), laporan tugas lewat chat sering minim foto per area dan catatan revisi mudah tenggelam.
+          Saya melibatkan responden pengelolaan sewa properti melalui wawancara (identitas responden disamarkan) untuk memahami bagaimana tugas harian dan kesiapan unit dikelola.
+        </p>
+        <p>
+          Temuan utama menunjukkan laporan tugas yang dikirim lewat chat sering minim foto per bagian ruangan, sementara catatan revisi gampang tenggelam sehingga memicu pengulangan kerja dan merumuskan kebutuhan alur pelaporan yang lebih tertib.
         </p>
       </div>
-      <ul class="point-list">
-        <li>Dokumentasi kondisi unit dan jadwal perlu tertata agar mudah ditelusuri.</li>
-        <li>Catatan revisi harus jelas supaya pegawai tidak mengulang laporan dari awal.</li>
-        <li>Detail pelaksanaan tugas dan kanal OTA masih divalidasi bertahap.</li>
+      <ul class="point-list stagger-group">
+        <li class="stagger-item"><strong>Bukti per area:</strong> Dokumentasi kondisi unit dan jadwal perlu tertata rapi agar pengelola yakin unit siap dipakai.</li>
+        <li class="stagger-item"><strong>Jejak revisi jelas:</strong> Catatan perbaikan harus terlihat jelas supaya pegawai tidak mengulang laporan dari awal.</li>
+        <li class="stagger-item"><strong>Validasi bertahap:</strong> Detail pelaksanaan tugas dan integrasi kanal pemesanan (OTA) tetap divalidasi lanjutan.</li>
       </ul>
     </section>
 
-    <!-- DEFINE -->
-    <section id="define" class="block reveal">
+    <!-- 3. DEFINE -->
+    <section id="define" class="block band-amber reveal">
       <p class="eyebrow">03 · Define</p>
       <h2>Aktor, Rumusan Masalah & HMW</h2>
 
-      <div class="actor-grid">
-        <div class="actor-card">
+      <div class="actor-grid stagger-group">
+        <div class="actor-card actor-teal tilt-card stagger-item">
           <h3>M1 · Pengelola Sewa Properti</h3>
-          <p>Mengatur unit & periode sewa, membagi tugas, memeriksa bukti kerja, serta menindaklanjuti kerusakan.</p>
+          <p>Mengatur unit dan periode sewa, membagi tugas kepada pegawai, memeriksa bukti pekerjaan, serta menindaklanjuti laporan kerusakan.</p>
         </div>
-        <div class="actor-card">
+        <div class="actor-card actor-amber tilt-card stagger-item">
           <h3>P1 · Pegawai Kebersihan & Pemeriksaan</h3>
-          <p>Menjalankan tugas sesuai lokasi/jadwal, mengunggah bukti wajib, melapor kerusakan, dan memproses revisi.</p>
+          <p>Menjalankan tugas sesuai unit dan jadwal, mengunggah foto bukti wajib, melaporkan kerusakan, serta mengerjakan revisi.</p>
         </div>
       </div>
 
       <p class="statement">
-        <strong>Rumusan Masalah:</strong> Bagaimana merancang alur pengelolaan sewa, penugasan pegawai, pemeriksaan bukti kebersihan, dan pelaporan kerusakan agar status unit serta tindak lanjut tetap jelas?
+        <strong>Rumusan Masalah:</strong> Saya memprioritaskan kejelasan koordinasi operasional antarperan: bagaimana merancang alur pengelolaan sewa, penugasan pegawai, pemeriksaan bukti kebersihan, dan pelaporan kerusakan agar status unit serta tindak lanjut tetap jelas?
       </p>
 
-      <div class="hmw-list">
-        <div class="hmw-item"><span>HMW-01</span><p>Menyatukan pesanan langsung & OTA (Traveloka/tiket.com) untuk vila, kamar, dan tanah tanpa benturan periode.</p></div>
-        <div class="hmw-item"><span>HMW-02</span><p>Membagi tugas kepada pegawai yang tepat dengan unit dan waktu yang jelas.</p></div>
-        <div class="hmw-item"><span>HMW-03</span><p>Membantu pegawai mengirim bukti kebersihan agar pengelola bisa menyetujui atau merevisi dengan riwayat tersimpan.</p></div>
-        <div class="hmw-item"><span>HMW-04</span><p>Membantu pegawai melaporkan kerusakan berbukti agar ditindaklanjuti sampai unit siap disewakan.</p></div>
+      <div class="hmw-list stagger-group">
+        <div class="hmw-item stagger-item"><span>HMW-01</span><p>Menyatukan pesanan langsung & OTA (Traveloka/tiket.com) untuk vila, kamar, dan tanah tanpa benturan periode.</p></div>
+        <div class="hmw-item stagger-item"><span>HMW-02</span><p>Membagi tugas kepada pegawai yang tepat dengan unit dan waktu yang jelas.</p></div>
+        <div class="hmw-item stagger-item"><span>HMW-03</span><p>Membantu pegawai mengirim bukti kebersihan agar pengelola bisa menyetujui atau merevisi dengan riwayat tersimpan.</p></div>
+        <div class="hmw-item stagger-item"><span>HMW-04</span><p>Membantu pegawai melaporkan kerusakan berbukti agar ditindaklanjuti sampai unit siap disewakan.</p></div>
       </div>
     </section>
 
-    <!-- IDEATE -->
-    <section id="ideate" class="block two-col reveal">
+    <!-- 4. IDEATE -->
+    <section id="ideate" class="block band-violet two-col reveal">
       <div>
         <p class="eyebrow">04 · Ideate</p>
         <h2>Prioritas Ide & Sketsa</h2>
         <p>
-          Ide diprioritaskan menggunakan matriks <strong>Impact × Effort</strong> dan kode fitur/prioritas (F01–F13, P0–P2), lalu dituangkan ke sketsa wireframe awal.
+          Saya menyusun alternatif solusi melalui curah gagasan dan pemetaan prioritas <strong>Impact × Effort</strong> (kode fitur/prioritas F01–F13, P0–P2) agar solusi yang dipilih berdampak tinggi dan relevan dengan rumusan masalah.
         </p>
         <p>
-          Untuk <strong>HMW-03</strong>, fokus diarahkan pada <strong>I08</strong> (tugas per properti), <strong>I09</strong> (foto bukti), dan <strong>I42</strong> (persetujuan atau revisi beralasan jelas).
+          Untuk <strong>HMW-03</strong>, saya memfokuskan pada <strong>I08</strong> (penugasan per properti), <strong>I09</strong> (foto bukti per area), dan <strong>I42</strong> (persetujuan atau revisi beralasan jelas), lalu menuangkannya ke sketsa awal.
         </p>
       </div>
-      <figure class="media-card reveal">
-        <img src="assets/ideate-hmw03.png" alt="Papan Ideate HMW-03 Bukti kebersihan dan pemeriksaan" />
-        <figcaption>Papan Ideate HMW-03: eksplorasi solusi bukti kebersihan & pemeriksaan.</figcaption>
+
+      <figure class="media-card zoomable" data-caption="Papan Ideate HMW-03: pemetaan solusi bukti kebersihan & pemeriksaan sebelum masuk ke alur layar.">
+        <div class="viewer-toolbar">
+          <span class="viewer-label">Artefak Ideate · Klik + atau perbesar</span>
+          <div class="viewer-controls">
+            <button type="button" class="zoom-btn" data-action="out" title="Perkecil">−</button>
+            <span class="zoom-level">100%</span>
+            <button type="button" class="zoom-btn" data-action="in" title="Perbesar">+</button>
+            <button type="button" class="zoom-btn" data-action="reset" title="Reset">1x</button>
+            <button type="button" class="zoom-btn expand-btn" data-action="expand" title="Perbesar penuh">⤢</button>
+          </div>
+        </div>
+        <div class="canvas-stage">
+          <img src="assets/ideate-hmw03.png" alt="Papan Ideate HMW-03 Bukti kebersihan dan pemeriksaan" />
+        </div>
+        <figcaption>Papan Ideate HMW-03: pemetaan solusi bukti kebersihan & pemeriksaan sebelum masuk ke alur layar.</figcaption>
       </figure>
     </section>
 
-    <!-- PROTOTYPE -->
-    <section id="prototype" class="block reveal">
-      <p class="eyebrow">05 · Prototype</p>
-      <h2>Alur Utama: Penugasan & Review Bukti</h2>
-      <p class="lead-sm">
-        Prototipe memisahkan alur <strong>Pengelola</strong> dan <strong>Pegawai</strong> dengan navigasi pendukung (<em>Kalender</em>, <em>Unit sewa</em>, <em>Kerusakan</em>).
-      </p>
-
-      <div class="step-grid">
-        <div class="step-card">
-          <span class="num">1</span>
-          <h3>Daftar & Filter Tugas</h3>
-          <p>Pantau tugas (contoh: <em>Persiapan check-in · Vila Melati · Dina · 09 Des 2026</em>), filter status, dan empty state.</p>
+    <!-- 5. PROTOTYPE -->
+    <section id="prototype" class="block band-teal reveal">
+      <div class="section-head-row">
+        <div>
+          <p class="eyebrow">05 · Prototype</p>
+          <h2>Sketsa Awal, Arsitektur Informasi, UI Kit & Alur Utama</h2>
         </div>
-        <div class="step-card">
-          <span class="num">2</span>
-          <h3>Buat Tugas & Checklist</h3>
-          <p>Susun checklist per area (kamar tidur, kamar mandi, kunci & akses) lengkap dengan opsi <em>Foto wajib</em>.</p>
-        </div>
-        <div class="step-card">
-          <span class="num">3</span>
-          <h3>Detail & Ubah Penugasan</h3>
-          <p>Cek progres item, foto, dan catatan, atau buka <em>Ubah penugasan</em> saat ada perubahan.</p>
-        </div>
-        <div class="step-card">
-          <span class="num">4</span>
-          <h3>Pelacakan Status</h3>
-          <p>Pantau status dari <em>Sedang dikerjakan</em>, <em>Menunggu review</em>, <em>Perlu revisi</em>, hingga <em>Disetujui</em>.</p>
-        </div>
+        <a class="btn-primary" href="https://www.figma.com/proto/5x7S2jdHSjhqw3EhXUxgOl/ASETA?node-id=115-8259&t=M5fq3zfGKWNxOmh0-1&scaling=min-zoom&content-scaling=fixed&page-id=115%3A7874&starting-point-node-id=115%3A8259&show-proto-sidebar=1" target="_blank" rel="noopener noreferrer">
+          Buka Prototipe Figma
+        </a>
       </div>
 
-      <figure class="media-card reveal">
-        <img src="assets/tes1.png" alt="Daftar tugas Pegawai dan Tugas pada Aseta" />
-        <figcaption>Daftar tugas dengan filter dan lencana status.</figcaption>
+      <p class="lead-sm">
+        Saya mengembangkan rancangan bertahap dari sketsa <em>low-fidelity</em>, <em>Information Architecture</em>, dan komponen <em>UI Kit</em> hingga prototipe interaktif dengan memisahkan jalur <strong>Pengelola</strong> dan <strong>Pegawai</strong> agar navigasi tetap fokus pada peran masing-masing.
+      </p>
+
+      <div class="three-col sketch-grid stagger-group">
+        <figure class="media-card lowfi-card zoomable stagger-item" data-caption="Sketsa kertas (113 · F03): rancangan awal daftar item checklist dan aksi.">
+          <div class="viewer-toolbar">
+            <span class="viewer-label">Low-Fi · 113 · F03</span>
+            <div class="viewer-controls">
+              <button type="button" class="zoom-btn" data-action="out">−</button>
+              <span class="zoom-level">100%</span>
+              <button type="button" class="zoom-btn" data-action="in">+</button>
+              <button type="button" class="zoom-btn expand-btn" data-action="expand">⤢</button>
+            </div>
+          </div>
+          <div class="canvas-stage stage-lowfi">
+            <img src="assets/lowfid1.png" alt="Sketsa kertas low-fidelity 113 F03" />
+          </div>
+        </figure>
+
+        <figure class="media-card lowfi-card zoomable stagger-item" data-caption="Sketsa kertas (I27): pemetaan aturan utama serta tanggung jawab pemilik, pengelola, dan penyewa.">
+          <div class="viewer-toolbar">
+            <span class="viewer-label">Low-Fi · I27</span>
+            <div class="viewer-controls">
+              <button type="button" class="zoom-btn" data-action="out">−</button>
+              <span class="zoom-level">100%</span>
+              <button type="button" class="zoom-btn" data-action="in">+</button>
+              <button type="button" class="zoom-btn expand-btn" data-action="expand">⤢</button>
+            </div>
+          </div>
+          <div class="canvas-stage stage-lowfi">
+            <img src="assets/lowfid2.png" alt="Sketsa kertas low-fidelity I27 aturan dan tanggung jawab" />
+          </div>
+        </figure>
+
+        <figure class="media-card lowfi-card zoomable stagger-item" data-caption="Sketsa kertas (124 · F01): eksplorasi tata letak ringkasan informasi dan blok tindakan.">
+          <div class="viewer-toolbar">
+            <span class="viewer-label">Low-Fi · 124 · F01</span>
+            <div class="viewer-controls">
+              <button type="button" class="zoom-btn" data-action="out">−</button>
+              <span class="zoom-level">100%</span>
+              <button type="button" class="zoom-btn" data-action="in">+</button>
+              <button type="button" class="zoom-btn expand-btn" data-action="expand">⤢</button>
+            </div>
+          </div>
+          <div class="canvas-stage stage-lowfi">
+            <img src="assets/lowfid3.png" alt="Sketsa kertas low-fidelity 124 F01" />
+          </div>
+        </figure>
+      </div>
+
+      <figure class="media-card zoomable media-pair" data-caption="Information Architecture: pemisahan alur Pengelola (Kalender, Properti, Pegawai & Tugas, Review Bukti, Kerusakan) dan Pegawai (Tugas Saya, Detail Tugas, Laporkan Kerusakan).">
+        <div class="viewer-toolbar">
+          <span class="viewer-label">Information Architecture (Klik ⤢ untuk layar penuh)</span>
+          <div class="viewer-controls">
+            <button type="button" class="zoom-btn" data-action="out">−</button>
+            <span class="zoom-level">100%</span>
+            <button type="button" class="zoom-btn" data-action="in">+</button>
+            <button type="button" class="zoom-btn expand-btn" data-action="expand">⤢</button>
+          </div>
+        </div>
+        <div class="canvas-stage stage-wide">
+          <img src="assets/arsitektur.png" alt="Diagram Information Architecture Aseta" />
+        </div>
+        <figcaption>Information Architecture: pemisahan alur Pengelola (Kalender, Properti, Pegawai & Tugas, Review Bukti, Kerusakan) dan Pegawai (Tugas Saya, Detail Tugas, Laporkan Kerusakan).</figcaption>
       </figure>
 
       <div class="two-col media-pair">
-        <figure class="media-card reveal">
-          <img src="assets/pengelola-detail-tugas.png" alt="Pengelola: Detail tugas berhasil dibuat" />
-          <figcaption>Pengelola: detail tugas tersimpan & siap dikerjakan pegawai.</figcaption>
+        <figure class="media-card zoomable" data-caption="UI Kit Komponen: tombol, status badge, form field, kartu properti, tabel data, dan formulir laporan kerusakan yang dapat dipakai ulang.">
+          <div class="viewer-toolbar">
+            <span class="viewer-label">UI Kit Komponen</span>
+            <div class="viewer-controls">
+              <button type="button" class="zoom-btn" data-action="out">−</button>
+              <span class="zoom-level">100%</span>
+              <button type="button" class="zoom-btn" data-action="in">+</button>
+              <button type="button" class="zoom-btn expand-btn" data-action="expand">⤢</button>
+            </div>
+          </div>
+          <div class="canvas-stage stage-tall">
+            <img src="assets/UIKIT komponen.png" alt="UI Kit Komponen Aseta: buttons, status badges, form fields, property cards, data table, report form" />
+          </div>
+          <figcaption>UI Kit Komponen: tombol, status badge, form field, kartu properti, tabel data, dan formulir laporan kerusakan yang dapat dipakai ulang.</figcaption>
         </figure>
-        <figure class="media-card reveal">
-          <img src="assets/uikit-alerts.png" alt="Komponen UI Kit Alerts Aseta" />
-          <figcaption>UI Kit: varian alert & pemberitahuan status sistem.</figcaption>
+
+        <figure class="media-card zoomable" data-caption="UI Kit Alerts: umpan balik status dan notifikasi sistem yang konsisten.">
+          <div class="viewer-toolbar">
+            <span class="viewer-label">UI Kit Alerts</span>
+            <div class="viewer-controls">
+              <button type="button" class="zoom-btn" data-action="out">−</button>
+              <span class="zoom-level">100%</span>
+              <button type="button" class="zoom-btn" data-action="in">+</button>
+              <button type="button" class="zoom-btn expand-btn" data-action="expand">⤢</button>
+            </div>
+          </div>
+          <div class="canvas-stage stage-tall">
+            <img src="assets/uikit-alerts.png" alt="Komponen UI Kit Alerts Aseta" />
+          </div>
+          <figcaption>UI Kit Alerts: umpan balik status dan notifikasi sistem yang konsisten.</figcaption>
+        </figure>
+      </div>
+
+      <h3 class="sub-heading">Skenario Utama: Penugasan & Review Bukti (Persiapan Check-in · Vila Melati)</h3>
+      <div class="step-grid stagger-group">
+        <div class="step-card tilt-card stagger-item">
+          <span class="num s1">1</span>
+          <h3>Daftar & Filter Tugas</h3>
+          <p>Menyaring tugas (misalnya <em>Persiapan check-in · Vila Melati · Dina · 09 Des 2026</em>) agar status kerja mudah dipindai tanpa menumpuk.</p>
+        </div>
+        <div class="step-card tilt-card stagger-item">
+          <span class="num s2">2</span>
+          <h3>Buat Tugas & Checklist</h3>
+          <p>Menyusun checklist per area (kamar tidur, kamar mandi, kunci & akses) dengan opsi <em>Foto wajib</em> agar standar bukti jelas sejak awal.</p>
+        </div>
+        <div class="step-card tilt-card stagger-item">
+          <span class="num s3">3</span>
+          <h3>Detail & Ubah Penugasan</h3>
+          <p>Memeriksa progres tiap item, foto, dan catatan, lalu menyesuaikan detail lewat <em>Ubah penugasan</em> bila ada perubahan.</p>
+        </div>
+        <div class="step-card tilt-card stagger-item">
+          <span class="num s4">4</span>
+          <h3>Pelacakan Status</h3>
+          <p>Mengawal status dari <em>Sedang dikerjakan</em>, <em>Menunggu review</em>, <em>Perlu revisi</em>, hingga <em>Disetujui</em>.</p>
+        </div>
+      </div>
+
+      <!-- Rangkaian Alur Layar Lengkap -->
+      <figure class="media-card zoomable media-pair" data-caption="Alur Pengelola: mulai dari masuk akun, daftar & pembuatan tugas checklist, hingga pemeriksaan bukti dan persetujuan.">
+        <div class="viewer-toolbar">
+          <span class="viewer-label">Alur Lengkap Pengelola (Klik + atau ⤢ untuk perbesar detail)</span>
+          <div class="viewer-controls">
+            <button type="button" class="zoom-btn" data-action="out">−</button>
+            <span class="zoom-level">100%</span>
+            <button type="button" class="zoom-btn" data-action="in">+</button>
+            <button type="button" class="zoom-btn expand-btn" data-action="expand">⤢</button>
+          </div>
+        </div>
+        <div class="canvas-stage stage-flow">
+          <img src="assets/alur admin.png" alt="Rangkaian layar alur kerja Pengelola Aseta" />
+        </div>
+        <figcaption>Alur Pengelola: mulai dari masuk akun, daftar & pembuatan tugas checklist, hingga pemeriksaan bukti dan persetujuan.</figcaption>
+      </figure>
+
+      <figure class="media-card zoomable media-pair" data-caption="Alur Pegawai: menerima daftar tugas, mengisi checklist dan foto wajib per area, menangani status perlu revisi, hingga bukti terkunci saat disetujui.">
+        <div class="viewer-toolbar">
+          <span class="viewer-label">Alur Lengkap Pegawai (Klik + atau ⤢ untuk perbesar detail)</span>
+          <div class="viewer-controls">
+            <button type="button" class="zoom-btn" data-action="out">−</button>
+            <span class="zoom-level">100%</span>
+            <button type="button" class="zoom-btn" data-action="in">+</button>
+            <button type="button" class="zoom-btn expand-btn" data-action="expand">⤢</button>
+          </div>
+        </div>
+        <div class="canvas-stage stage-flow">
+          <img src="assets/alur pegawai.png" alt="Rangkaian layar alur kerja Pegawai Aseta" />
+        </div>
+        <figcaption>Alur Pegawai: menerima daftar tugas, mengisi checklist dan foto wajib per area, menangani status perlu revisi, hingga bukti terkunci saat disetujui.</figcaption>
+      </figure>
+
+      <figure class="media-card zoomable media-pair" data-caption="Navigasi Pendukung Pengelola: Kalender & reservasi unit, daftar kondisi unit sewa, dan pemantauan laporan kerusakan.">
+        <div class="viewer-toolbar">
+          <span class="viewer-label">Modul Pendukung: Kalender, Unit Sewa & Kerusakan</span>
+          <div class="viewer-controls">
+            <button type="button" class="zoom-btn" data-action="out">−</button>
+            <span class="zoom-level">100%</span>
+            <button type="button" class="zoom-btn" data-action="in">+</button>
+            <button type="button" class="zoom-btn expand-btn" data-action="expand">⤢</button>
+          </div>
+        </div>
+        <div class="canvas-stage stage-flow">
+          <img src="assets/alur luar.png" alt="Layar pendukung Kalender & reservasi, Unit sewa, dan Kerusakan Aseta" />
+        </div>
+        <figcaption>Navigasi Pendukung Pengelola: Kalender & reservasi unit, daftar kondisi unit sewa, dan pemantauan laporan kerusakan.</figcaption>
+      </figure>
+    </section>
+
+    <!-- 6. TEST -->
+    <section id="test" class="block band-rose reveal">
+      <p class="eyebrow">06 · Test</p>
+      <h2>Pengujian Skenario & Perbaikan</h2>
+      <div class="two-col">
+        <div>
+          <p>
+            Saya melakukan pengujian prototipe dengan melibatkan peserta uji (identitas disamarkan) menggunakan skenario peran pegawai pada tugas <em>Persiapan check-in</em> di <em>Vila Melati</em>, termasuk alur saat item berstatus <em>Perlu revisi</em>.
+          </p>
+          <p>
+            Peserta berhasil menelusuri tugas dan status revisi, namun saya mencatat perbaikan pada navigasi atas layar <em>Ubah penugasan</em> yang bertumpuk, kejelasan transisi status dan <em>empty state</em>, serta usulan lanjutan berupa pengujian lanjutan dan pelacakan metrik/skor formal saat evaluasi berikutnya.
+          </p>
+        </div>
+
+        <figure class="media-card plain-photo">
+          <img src="assets/bukti-tes.png" alt="Dokumentasi pengujian prototipe di HP oleh rekan selama sesi kelas" />
+          <figcaption>Dokumentasi sesi pengujian</figcaption>
         </figure>
       </div>
     </section>
 
-    <!-- TEST -->
-    <section id="test" class="block two-col reveal">
-      <div>
-        <p class="eyebrow">06 · Test</p>
-        <h2>Pengujian Alur Revisi</h2>
-        <p>
-          Skenario peran pegawai (Dina) pada tugas <em>Persiapan check-in</em> di <em>Vila Melati</em> menguji alur saat item berstatus <em>Perlu revisi</em> hingga diperbaiki ulang.
-        </p>
-        <p>
-          Bukti lama tetap dipertahankan saat revisi, sementara navigasi atas pada layar <em>Ubah penugasan</em> ditandai untuk dirapikan agar tidak bertumpuk.
-        </p>
-      </div>
-      <figure class="media-card reveal">
-        <img src="assets/pegawai-revisi.png" alt="Pegawai: Status Perlu revisi dengan catatan perbaikan" />
-        <figcaption>Status <em>Perlu revisi</em>: catatan jelas dan bukti lama tetap tersimpan.</figcaption>
-      </figure>
-    </section>
+    <!-- 7. REFLEKSI DAN HASIL AKHIR -->
+    <section id="refleksi" class="block band-emerald reveal">
+      <p class="eyebrow">07 · Refleksi dan Hasil Akhir</p>
+      <h2>Ringkasan Rancangan, Perubahan Keputusan & Langkah Lanjut</h2>
 
-    <!-- REFLEKSI -->
-    <section id="refleksi" class="block two-col reveal">
-      <div>
-        <p class="eyebrow">07 · Refleksi</p>
-        <h2>Keputusan Akhir & Langkah Lanjut</h2>
-        <p>
-          Checklist dipisah menjadi kartu per area dan dikunci ke mode <em>hanya-baca</em> setelah berstatus <em>Disetujui</em> agar bukti tidak berubah sembarangan.
-        </p>
-        <p>
-          Pengembangan berikutnya mencakup uji langsung di lapangan serta pendalaman alur kerusakan dan integrasi kanal OTA.
-        </p>
+      <div class="reflection-stack stagger-group">
+        <article class="reflection-card ref-one stagger-item">
+          <span class="ref-tag">Ringkasan & Pembelajaran</span>
+          <p>
+            Secara keseluruhan, saya menghasilkan rancangan alur kerja Aseta yang memisahkan peran Pengelola Sewa Properti dan Pegawai untuk pengelolaan unit vila, kamar, dan tanah, lengkap dengan <em>Information Architecture</em>, komponen <em>UI Kit</em>, serta alur penugasan, pemeriksaan foto bukti, revisi, dan pelaporan kerusakan. Dari proses ini, saya belajar bahwa kejelasan struktur checklist dan riwayat status jauh lebih membantu koordinasi operasional dibandingkan mengandalkan alur pesan bebas yang mudah terlewat.
+          </p>
+        </article>
+
+        <article class="reflection-card ref-two stagger-item">
+          <span class="ref-tag">Perubahan Keputusan & Langkah Lanjut</span>
+          <p>
+            Salah satu keputusan desain yang berubah setelah temuan dan pengujian adalah penanganan bukti serta checklist saat review: saya memisahkan checklist menjadi kartu per area, mempertahankan bukti lama saat status <em>Perlu revisi</em>, dan mengunci tampilan ke mode <em>hanya-baca</em> ketika berstatus <em>Disetujui</em> agar bukti pemeriksaan tidak berubah sembarangan, sekaligus menandai perapian navigasi atas yang bertumpuk pada layar <em>Ubah penugasan</em>. Ke depannya, saya ingin mengembangkan pengujian langsung bersama pengguna lapangan, memperdalam alur penanganan kerusakan hingga unit siap disewakan, dan menyempurnakan integrasi kanal pemesanan.
+          </p>
+        </article>
       </div>
-      <figure class="media-card reveal">
-        <img src="assets/pegawai-disetujui.jpg" alt="Pegawai: Status Disetujui mode hanya-baca" />
-        <figcaption>Status <em>Disetujui</em>: bukti terkunci dalam mode hanya-baca.</figcaption>
-      </figure>
     </section>
   </main>
 
+  <!-- Lightbox Modal untuk Zoom Artefak -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Pratinjau artefak">
+    <div class="lightbox-bar">
+      <span class="lightbox-caption" id="lightboxCaption"></span>
+      <div class="lightbox-actions">
+        <button type="button" class="zoom-btn" id="lbOut">−</button>
+        <span class="zoom-level" id="lbLevel">100%</span>
+        <button type="button" class="zoom-btn" id="lbIn">+</button>
+        <button type="button" class="zoom-btn" id="lbReset">1x</button>
+        <button type="button" class="zoom-btn close-btn" id="lbClose">✕</button>
+      </div>
+    </div>
+    <div class="lightbox-stage" id="lightboxStage">
+      <img id="lightboxImg" src="" alt="" />
+    </div>
+  </div>
+
   <footer class="foot">
-    Studi Kasus UI/UX Aseta · D4 Teknologi Rekayasa Perangkat Lunak
+    Studi Kasus UI/UX Aseta · D4 Teknologi Rekayasa Perangkat Lunak · Politeknik Negeri Madiun
   </footer>
 
   <script src="script.js"></script>
